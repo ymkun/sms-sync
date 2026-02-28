@@ -1,0 +1,24 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "module description"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "description"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "SMS Sync"
+    },
+    {
+      "name": "receive_sms_reason",
+      "value": "监听短信以提取验证码"
+    },
+    {
+      "name": "internet_reason",
+      "value": "推送验证码到局域网服务器"
+    }
+  ]
+}

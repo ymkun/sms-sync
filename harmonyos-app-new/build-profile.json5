@@ -1,0 +1,56 @@
+{
+  "app": {
+    "signingConfigs": [
+      {
+        "name": "default",
+        "type": "HarmonyOS",
+        "material": {
+          "certpath": "/Users/mingkun/.ohos/config/default_harmonyos-app-new_oXH3RBPUq8M7rXWnDmcYl1xQuSBFnZ1wWMEM8mxClNQ=.cer",
+          "keyAlias": "debugKey",
+          "keyPassword": "0000001BB9E95AA34D5DCBF3BCCB9E61B57EA3A5C5D0BA6DB5261E4036C5CA782C39302DF961FC0C75A9C7",
+          "profile": "/Users/mingkun/.ohos/config/default_harmonyos-app-new_oXH3RBPUq8M7rXWnDmcYl1xQuSBFnZ1wWMEM8mxClNQ=.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "/Users/mingkun/.ohos/config/default_harmonyos-app-new_oXH3RBPUq8M7rXWnDmcYl1xQuSBFnZ1wWMEM8mxClNQ=.p12",
+          "storePassword": "0000001B01393481DC07359932F3EC3AC1563127B22B6F03133AC7B76DAC56632809CC8D4CDE3F9CFBE427"
+        }
+      }
+    ],
+    "products": [
+      {
+        "name": "default",
+        "signingConfig": "default",
+        "targetSdkVersion": "6.0.2(22)",
+        "compatibleSdkVersion": "6.0.2(22)",
+        "runtimeOS": "HarmonyOS",
+        "buildOption": {
+          "strictMode": {
+            "caseSensitiveCheck": true,
+            "useNormalizedOHMUrl": true
+          }
+        }
+      }
+    ],
+    "buildModeSet": [
+      {
+        "name": "debug",
+      },
+      {
+        "name": "release"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "name": "entry",
+      "srcPath": "./entry",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default"
+          ]
+        }
+      ]
+    }
+  ]
+}

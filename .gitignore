@@ -1,0 +1,15 @@
+# Go
+server/sms-sync-server
+
+# HarmonyOS
+harmonyos-app/
+harmonyos-app-new/.hvigor/
+harmonyos-app-new/.idea/
+harmonyos-app-new/oh_modules/
+harmonyos-app-new/entry/.preview/
+harmonyos-app-new/local.properties
+harmonyos-app-new/**/*.hap
+harmonyos-app-new/**/*.app
+
+# Logs
+*.log
