@@ -20,10 +20,13 @@ class SmsForwarder(private val context: Context) {
     private val debugLog = DebugLogManager(context)
     private val jsonMediaType = "application/json".toMediaType()
 
-    fun sendCode(code: String, source: String): Boolean {
+    fun sendCode(code: String, source: String, appName: String? = null): Boolean {
         debugLog.addLog("[Forwarder] ========== 开始发送 ==========")
         debugLog.addLog("[Forwarder] 验证码: $code")
         debugLog.addLog("[Forwarder] 来源: $source")
+        if (appName != null) {
+            debugLog.addLog("[Forwarder] 应用名称: $appName")
+        }
         
         if (!prefs.isConfigured()) {
             debugLog.addLog("[Forwarder] 错误: 未配置服务器信息")
@@ -45,13 +48,16 @@ class SmsForwarder(private val context: Context) {
         testNetworkConnection(prefs.serverIp, prefs.serverPort.toIntOrNull() ?: 8765)
         debugLog.addLog("[Forwarder] --- 网络测试结束 ---")
 
-        val json = """
-            {
-                "code": "$code",
-                "source": "$source",
-                "secret": "$secret"
+        val json = buildString {
+            append("{\n")
+            append("    \"code\": \"$code\",\n")
+            append("    \"source\": \"$source\"")
+            if (appName != null) {
+                append(",\n    \"app\": \"$appName\"")
             }
-        """.trimIndent()
+            append(",\n    \"secret\": \"$secret\"\n")
+            append("}")
+        }
 
         debugLog.addLog("[Forwarder] 请求JSON: $json")
 

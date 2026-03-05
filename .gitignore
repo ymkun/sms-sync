@@ -1,18 +1,3 @@
-# Android
-android-app/.gradle/
 android-app/app/build/
-android-app/build/
-android-app/local.properties
-android-app/.idea/
-*.iml
-*.apk
-*.aab
-
-# Trae
-.trae/
-
-# macOS
-.DS_Store
-
-# Node
-node_modules/
+harmonyos-app/
+server/sms-sync-server

@@ -159,4 +159,85 @@ class VerificationCodeParserTest {
         val content = "123456是您的验证码"
         assertEquals("123456", VerificationCodeParser.parse(content))
     }
+
+    // ========== 应用名称提取测试 ==========
+
+    @Test
+    fun testParseWithApp_chineseBracket() {
+        val content = "【华为】验证码：762679，用于华为账号登录。请勿转发。"
+        val result = VerificationCodeParser.parseWithApp(content)
+        assertNotNull(result)
+        assertEquals("762679", result?.code)
+        assertEquals("华为", result?.appName)
+    }
+
+    @Test
+    fun testParseWithApp_englishBracket() {
+        val content = "[抖音] 验证码761224，用于手机验证码登录"
+        val result = VerificationCodeParser.parseWithApp(content)
+        assertNotNull(result)
+        assertEquals("761224", result?.code)
+        assertEquals("抖音", result?.appName)
+    }
+
+    @Test
+    fun testParseWithApp_noAppName() {
+        val content = "验证码123456，请勿泄露"
+        val result = VerificationCodeParser.parseWithApp(content)
+        assertNotNull(result)
+        assertEquals("123456", result?.code)
+        assertNull(result?.appName)
+    }
+
+    @Test
+    fun testParseWithApp_realExample1() {
+        val content = "【华为】验证码：762679，用于华为账号登录。请勿转发。"
+        val result = VerificationCodeParser.parseWithApp(content)
+        assertNotNull(result)
+        assertEquals("762679", result?.code)
+        assertEquals("华为", result?.appName)
+    }
+
+    @Test
+    fun testParseWithApp_realExample2() {
+        val content = "【抖音】验证码761224，用于手机验证码登录，5分钟内有效。验证码提供给他人可能导致账号被盗，请勿泄露，谨防被骗。"
+        val result = VerificationCodeParser.parseWithApp(content)
+        assertNotNull(result)
+        assertEquals("761224", result?.code)
+        assertEquals("抖音", result?.appName)
+    }
+
+    @Test
+    fun testParseWithApp_realExample3() {
+        val content = "【深度求索】验证码：412722，有效期 5 分钟，如非本人操作，请忽略。"
+        val result = VerificationCodeParser.parseWithApp(content)
+        assertNotNull(result)
+        assertEquals("412722", result?.code)
+        assertEquals("深度求索", result?.appName)
+    }
+
+    @Test
+    fun testParseWithApp_alipay() {
+        val content = "【支付宝】验证码888888，5分钟内有效。切勿泄露给他人。"
+        val result = VerificationCodeParser.parseWithApp(content)
+        assertNotNull(result)
+        assertEquals("888888", result?.code)
+        assertEquals("支付宝", result?.appName)
+    }
+
+    @Test
+    fun testParseWithApp_bank() {
+        val content = "【招商银行】验证码123456，用于登录手机银行，请勿泄露。"
+        val result = VerificationCodeParser.parseWithApp(content)
+        assertNotNull(result)
+        assertEquals("123456", result?.code)
+        assertEquals("招商银行", result?.appName)
+    }
+
+    @Test
+    fun testParseWithApp_nullResult() {
+        val content = "【顺丰快递】您的快递已送达"
+        val result = VerificationCodeParser.parseWithApp(content)
+        assertNull(result)
+    }
 }

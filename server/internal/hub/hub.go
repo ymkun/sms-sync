@@ -9,6 +9,7 @@ import (
 type Message struct {
 	Code   string `json:"code"`
 	Source string `json:"source"` // e.g. "招商银行"
+	App    string `json:"app"`    // e.g. "华为", "抖音"
 	Raw    string `json:"raw"`    // original SMS text
 }
 

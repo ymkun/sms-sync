@@ -9,6 +9,7 @@ import (
 type pushRequest struct {
 	Code   string `json:"code"`
 	Source string `json:"source"`
+	App    string `json:"app"`
 	Raw    string `json:"raw"`
 	Secret string `json:"secret"`
 }
@@ -40,6 +41,7 @@ func NewPushHandler(h *hub.Hub, secret string) http.Handler {
 		h.Broadcast(hub.Message{
 			Code:   req.Code,
 			Source: req.Source,
+			App:    req.App,
 			Raw:    req.Raw,
 		})
 

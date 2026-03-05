@@ -54,12 +54,22 @@ function reconnect() {
   connect();
 }
 
-function handleOTP({ code, source }) {
+function handleOTP({ code, source, app }) {
   if (!code) return;
   copyToClipboard(code);
+  
+  let title;
+  if (app) {
+    title = `验证码 · ${app}`;
+  } else if (source) {
+    title = `验证码 · ${source}`;
+  } else {
+    title = '验证码';
+  }
+  
   chrome.notifications.create({
     type: 'basic', iconUrl: 'icon.png',
-    title: source ? `验证码 · ${source}` : '验证码',
+    title: title,
     message: code, priority: 2,
   });
 }

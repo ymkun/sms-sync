@@ -1,17 +1,50 @@
 package com.smssync.app
 
+data class ParseResult(
+    val code: String,
+    val appName: String?
+)
+
 object VerificationCodeParser {
     private val keywordPatterns = listOf(
         "验证码", "动态码", "登录码", "校验码"
     )
 
     fun parse(content: String): String? {
+        return parseWithApp(content)?.code
+    }
+
+    fun parseWithApp(content: String): ParseResult? {
         for (keyword in keywordPatterns) {
             val code = extractCodeAfterKeyword(content, keyword)
-            if (code != null) return code
+            if (code != null) {
+                val appName = extractAppName(content)
+                return ParseResult(code, appName)
+            }
         }
         
-        return extractGenericCode(content)
+        val code = extractGenericCode(content)
+        if (code != null) {
+            val appName = extractAppName(content)
+            return ParseResult(code, appName)
+        }
+        return null
+    }
+
+    private fun extractAppName(content: String): String? {
+        val chineseBracketPattern = Regex("""【(.+?)】""")
+        val chineseMatch = chineseBracketPattern.find(content)
+        if (chineseMatch != null) {
+            return chineseMatch.groupValues[1].trim()
+        }
+        
+        val englishBracketPattern = Regex("""\[(.+?)\]""")
+        val englishMatch = englishBracketPattern.find(content)
+        if (englishMatch != null) {
+            return englishMatch.groupValues[1].trim()
+        }
+        
+        return null
     }
 
     private fun extractCodeAfterKeyword(content: String, keyword: String): String? {

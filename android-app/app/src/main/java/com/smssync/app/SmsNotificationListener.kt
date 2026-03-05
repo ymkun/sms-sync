@@ -42,21 +42,30 @@ class SmsNotificationListener : NotificationListenerService() {
 
         val extras = sbn.notification.extras
         if (extras != null) {
-            val content = extras.getCharSequence("android.text")?.toString() ?: ""
-            debugLog.addLog("[NotificationListener] 内容: ${content.take(100)}")
+            var content = extras.getCharSequence("android.text")?.toString() ?: ""
             
-            val code = VerificationCodeParser.parse(content)
+            val bigText = extras.getCharSequence("android.bigText")?.toString()
+            if (!bigText.isNullOrEmpty()) {
+                content = bigText
+            }
             
-            if (code != null) {
-                debugLog.addLog("[NotificationListener] >>> 识别到验证码: $code <<<")
+            debugLog.addLog("[NotificationListener] 内容长度: ${content.length}, 内容: ${content.take(100)}")
+            
+            val result = VerificationCodeParser.parseWithApp(content)
+            
+            if (result != null) {
+                debugLog.addLog("[NotificationListener] >>> 识别到验证码: ${result.code} <<<")
+                if (result.appName != null) {
+                    debugLog.addLog("[NotificationListener] >>> 应用名称: ${result.appName} <<<")
+                }
                 
                 val sender = sbn.packageName ?: "未知"
-                smsLog.addSmsLog(sender, content.take(50), true, code)
+                smsLog.addSmsLog(sender, content.take(50), true, result.code)
                 
                 // 在后台线程执行网络请求
                 executor.execute {
                     val forwarder = SmsForwarder(applicationContext)
-                    val success = forwarder.sendCode(code, sender)
+                    val success = forwarder.sendCode(result.code, sender, result.appName)
                     
                     if (success) {
                         debugLog.addLog("[NotificationListener] >>> 发送成功! <<<")
