@@ -34,6 +34,18 @@
 验证码 · 招商银行 →  123456
 ```
 
+### 手机 App 界面
+
+![Android App](images/Android%20app.png)
+
+### 浏览器扩展配置
+
+![Edge Extension](images/macos%20edge%20extension.png)
+
+### 桌面通知效果
+
+![Edge Notification](images/macos%20edge%20notification.png)
+
 ---
 
 ## 运行 SOP
@@ -124,12 +136,18 @@ App 申请的权限及用途：
 
 ---
 
-### 4. 日常使用
+### 4. 鸿蒙app
+
+鸿蒙6.0注重隐私保护，权限管控非常严格，不允许第三方app申请读取短信权限和订阅通知权限。所以没办法本需求功能。
+
+### 5. 日常使用
 
 1. 确保手机和 Mac 连接同一 WiFi
 2. Mac 上启动 `sms-sync-server`
-3. 收到验证码短信后，App 自动监听并转发
-4. Mac 桌面弹出通知，验证码已自动复制到剪贴板，直接粘贴即可
+3. 浏览器导入`sms-sync`扩展，并配置服务器地址、端口、密钥
+4. 手机安装`sms-sync`app，并配置服务器地址、端口、密钥
+5. 手机收到验证码短信后，App自动监听并转发
+6. Mac 桌面弹出通知，验证码已自动复制到剪贴板，直接粘贴即可
 
 **注意：** 需要保持 App 在后台运行（可锁定后台不被清理）
 
