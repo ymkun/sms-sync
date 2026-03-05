@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SMS Sync</string>
+    <string name="status_running">SMS Sync 正在运行 - 等待接收短信</string>
+    <string name="permission_required">请授予 SMS 权限以接收短信</string>
+    <string name="permission_denied">需要 SMS 权限才能正常工作</string>
+</resources>

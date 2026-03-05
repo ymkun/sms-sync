@@ -1,15 +1,18 @@
-# Go
-server/sms-sync-server
+# Android
+android-app/.gradle/
+android-app/app/build/
+android-app/build/
+android-app/local.properties
+android-app/.idea/
+*.iml
+*.apk
+*.aab
 
-# HarmonyOS
-harmonyos-app/
-harmonyos-app-new/.hvigor/
-harmonyos-app-new/.idea/
-harmonyos-app-new/oh_modules/
-harmonyos-app-new/entry/.preview/
-harmonyos-app-new/local.properties
-harmonyos-app-new/**/*.hap
-harmonyos-app-new/**/*.app
+# Trae
+.trae/
 
-# Logs
-*.log
+# macOS
+.DS_Store
+
+# Node
+node_modules/
